@@ -1,0 +1,5 @@
+4p vs 3 mixed, 1000 games on setups_test_4p
+  argmax          win  79.2%   (7s)
+  aware eps=0.01  win  79.2% +/-2.5%   only aware wins    9, only argmax wins    9, z = +0.00   (9s)
+  aware eps=0.05  win  79.2% +/-2.5%   only aware wins    9, only argmax wins    9, z = +0.00   (9s)
+  aware eps=0.2   win  79.2% +/-2.5%   only aware wins    9, only argmax wins    9, z = +0.00   (9s)

@@ -1,0 +1,14 @@
+experiment,model,player,setups,opponents,win,ci,moves,turns,games
+mixed,-,Random,"test (500, unseen)",random,0.342,0.029402351905927528,45.386,135.123,1000
+mixed,PPO (random opp.),PPO,"test (500, unseen)",random,0.846,0.02237183529351135,15.447,44.567,1000
+mixed,PPO (+ mixed opp.),PPO,"test (500, unseen)",random,0.867,0.02104706007023309,13.561,38.884,1000
+mixed,-,Greedy,"test (500, unseen)",random,0.993,0.005167490841791597,1.978,3.935,1000
+mixed,-,Random,"test (500, unseen)",mixed,0.116,0.01984774622973601,15.225,44.843,1000
+mixed,PPO (random opp.),PPO,"test (500, unseen)",mixed,0.288,0.02806676200775572,5.745,16.153,1000
+mixed,PPO (+ mixed opp.),PPO,"test (500, unseen)",mixed,0.306,0.028562519888833335,5.408,15.128,1000
+mixed,-,Greedy,"test (500, unseen)",mixed,0.679,0.028936331737108627,1.569,3.083,1000
+mixed,-,Random,"test (500, unseen)",greedy,0.004,0.00391215214428069,1.441,3.443,1000
+mixed,PPO (random opp.),PPO,"test (500, unseen)",greedy,0.04,0.012145675773706458,1.308,2.982,1000
+mixed,PPO (+ mixed opp.),PPO,"test (500, unseen)",greedy,0.049,0.013379638201386462,1.258,2.853,1000
+mixed,-,Greedy,"test (500, unseen)",greedy,0.491,0.03098530023091595,1.259,2.266,1000
+mixed,PPO (+ mixed opp.),PPO,training boards,greedy,0.072,0.016021246693063557,1.229,2.715,1000

@@ -1,0 +1,5 @@
+4p vs 3 greedy, 1000 games on setups_test_4p
+  argmax          win  70.8%   (10s)
+  aware eps=0.01  win  70.9% +/-2.8%   only aware wins    1, only argmax wins    0, z = +1.00   (10s)
+  aware eps=0.05  win  70.9% +/-2.8%   only aware wins    1, only argmax wins    0, z = +1.00   (10s)
+  aware eps=0.2   win  70.9% +/-2.8%   only aware wins    1, only argmax wins    0, z = +1.00   (10s)

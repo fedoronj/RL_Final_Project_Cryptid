@@ -1,0 +1,80 @@
+{
+  "1": {
+    "_note": "PLACEHOLDER - replace with real tile data",
+    "terrain": [
+      "W W W W F F",
+      "S S W D F F",
+      "S S D D D F"
+    ],
+    "animal": [
+      ". . . . . .",
+      ". . . . . .",
+      ". . . B B B"
+    ]
+  },
+  "2": {
+    "_note": "PLACEHOLDER - replace with real tile data",
+    "terrain": [
+      "S F F F F F",
+      "S S F D D D",
+      "S M M M M D"
+    ],
+    "animal": [
+      "C C C . . .",
+      ". . . . . .",
+      ". . . . . ."
+    ]
+  },
+  "3": {
+    "_note": "PLACEHOLDER - replace with real tile data",
+    "terrain": [
+      "S S F F F W",
+      "S S F M W W",
+      "M M M M W W"
+    ],
+    "animal": [
+      ". . . . . .",
+      "C C . . . .",
+      "C . . . . ."
+    ]
+  },
+  "4": {
+    "_note": "PLACEHOLDER - replace with real tile data",
+    "terrain": [
+      "D D M M M M",
+      "D D M W W W",
+      "D D D F F F"
+    ],
+    "animal": [
+      ". . . . . .",
+      ". . . . . C",
+      ". . . . . C"
+    ]
+  },
+  "5": {
+    "_note": "PLACEHOLDER - replace with real tile data",
+    "terrain": [
+      "S S S M M M",
+      "S D D W M M",
+      "D D W W W W"
+    ],
+    "animal": [
+      ". . . . . .",
+      ". . . . . B",
+      ". . . . B B"
+    ]
+  },
+  "6": {
+    "_note": "PLACEHOLDER - replace with real tile data",
+    "terrain": [
+      "D D S S S F",
+      "M M S S F F",
+      "M W W W W F"
+    ],
+    "animal": [
+      "B . . . . .",
+      "B . . . . .",
+      ". . . . . ."
+    ]
+  }
+}

@@ -1,0 +1,7 @@
+gymnasium==0.29.1
+numpy
+torch
+tyro
+tensorboard
+matplotlib
+wandb

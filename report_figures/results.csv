@@ -1,0 +1,11 @@
+experiment,model,player,setups,opponents,win,ci,moves,turns,games
+baselines,5000-setup PPO,PPO,"test (500, unseen)",random,0.842,0.0319709586218493,15.39,44.36,500
+baselines,-,Random,"test (500, unseen)",random,0.316,0.040751412009892365,43.428,129.268,500
+baselines,-,Greedy,"test (500, unseen)",random,0.99,0.008721449420824505,1.966,3.868,500
+baselines,5000-setup PPO,PPO,"test (500, unseen)",greedy,0.048,0.018737435982545743,1.348,3.05,500
+baselines,-,Random,"test (500, unseen)",greedy,0.004,0.005532618620508737,1.452,3.452,500
+baselines,-,Greedy,"test (500, unseen)",greedy,0.508,0.04382132215257773,1.288,2.3,500
+generalisation,2-setup PPO,PPO,training boards,random,1.0,0.0,1.0,0.96,500
+generalisation,2-setup PPO,PPO,unseen boards,random,0.348,0.04175269269400477,44.346,131.986,500
+generalisation,5000-setup PPO,PPO,training boards,random,0.854,0.030951124515920254,15.27,43.998,500
+generalisation,5000-setup PPO,PPO,unseen boards,random,0.842,0.0319709586218493,15.39,44.36,500

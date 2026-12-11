@@ -1,0 +1,5 @@
+model:    C:\cryptid_data\runs\Cryptid-4p-ent-fixed0.01__ppo__1__1796258981\agent.pt
+setups:    C:\cryptid_data\setups_test_4p (500 files)
+games:     500 vs 3 greedy opponents, random seat each game
+
+ppo      win  63.8% +/- 4.2%   loss  36.2%   draw  0.0%   agent moves   1.8   total turns   5.5   (8s)

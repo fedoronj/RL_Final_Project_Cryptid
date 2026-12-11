@@ -1,0 +1,5 @@
+model:    C:\cryptid_data\runs\Cryptid-4p-nb-dppo__ppo__1__1796779889\agent.pt
+setups:    C:\cryptid_data\setups_test_4p (500 files)
+games:     1000 vs 3 mixed opponents, random seat each game
+
+ppo      win  11.1% +/- 1.9%   loss  88.6%   draw  0.3%   agent moves   4.7   total turns  18.2   (13s)

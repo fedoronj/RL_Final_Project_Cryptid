@@ -1,0 +1,7 @@
+model:    C:\cryptid_data\runs\Cryptid-4p-mixed__ppo__1__1796253328\agent.pt
+setups:    C:\cryptid_data\setups_test_4p (500 files)
+games:     500 vs 3 greedy opponents, random seat each game
+
+ppo      win  69.4% +/- 4.0%   loss  30.6%   draw  0.0%   agent moves   1.8   total turns   5.4   (7s)
+random   win   0.4% +/- 0.6%   loss  99.6%   draw  0.0%   agent moves   2.3   total turns   8.7   (8s)
+greedy   win  24.0% +/- 3.7%   loss  76.0%   draw  0.0%   agent moves   2.1   total turns   7.7   (8s)

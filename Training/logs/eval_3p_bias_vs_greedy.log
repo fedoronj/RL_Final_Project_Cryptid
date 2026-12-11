@@ -1,0 +1,8 @@
+model0:    C:\cryptid_data\runs\Cryptid-3p-mixed__ppo__1__1795991910\agent.pt
+model1:    C:\cryptid_data\runs\Cryptid-3p-mixed-bias__ppo__1__1796229123\agent.pt
+setups:    C:\cryptid_data\setups_test (500 files)
+games:     1000 vs 2 greedy opponents, random seat each game
+
+ppo0     win   4.9% +/- 1.3%   loss  95.1%   draw  0.0%   agent moves   1.3   total turns   2.9   (4s)
+ppo1     win  71.8% +/- 2.8%   loss  28.2%   draw  0.0%   agent moves   1.1   total turns   1.5   (2s)
+greedy   win  49.0% +/- 3.1%   loss  51.0%   draw  0.0%   agent moves   1.3   total turns   2.3   (3s)

@@ -1,0 +1,106 @@
+% DPPO without the Bayesian crutch (figs 19-20). Needs \usepackage{graphicx,booktabs}.
+% \input{report_figures/section_dppo_nobelief}
+\subsection{Dynamic Entropy (DPPO) Without the Bayesian Prior}
+\label{sec:dppo-nobelief}
+
+In our first DPPO comparison, DPPO performed no better than a fixed entropy
+coefficient. On unseen boards against mixed opponents it won 67.8\% of games,
+against 68.8--70.6\% for fixed $C_H \in \{0.001, 0.01, 0.05\}$. The training
+logs suggest two reasons. First, the agent's input already contained the
+Bayesian posterior over hexes, and the belief bias added
+$\alpha \cdot b(h)$ to every search logit. The policy therefore started close
+to the Bayesian strategy (about 53\% training wins from the first iterations)
+and had no poor early behaviour to settle into. Second, against greedy and
+argmax opponents on 5{,}000 reused boards, the training win rate rose in
+almost every block. DPPO's rule (lower $C_H$ after an improvement) then only
+ever shrank the coefficient, from 0.01 to 0.0022, and DPPO behaved like fixed
+$C_H = 0.001$. Its adaptive mechanism was never exercised.
+
+\paragraph{Setup.}
+To test DPPO where the agent must learn the search strategy itself, we
+removed both sources of prior knowledge: the belief input and the belief bias.
+The agent sees only the board, the discs and cubes, and its own clue. All
+three opponents are random players, so the agent cannot learn to exploit a
+particular scripted strategy. It trains on a pool of 200{,}000 boards, so it
+cannot memorise them. We compared fixed $C_H \in \{0.001, 0.01, 0.05\}$ with
+DPPO started at $C_H = 0.01$. DPPO used the same settings as before:
+blocks of 10 iterations, $C^- = 0.95$, $C^+ = 1.05$ and
+$C_H \in [0.001, 0.05]$. Each setting was trained for 500k environment steps
+with 3 seeds, 4 players and learning-rate annealing off. This is a short
+proof-of-concept run, not a final benchmark. Each trained model then played
+1{,}000 games on the 500 held-out boards, against three random opponents and
+against three mixed opponents (each seat greedy with probability 0.5,
+otherwise random).
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\textwidth]{report_figures/fig19_nobelief_dppo_training.pdf}
+  \caption{Training without the belief input or belief bias, against three
+  random opponents (line: mean of 3 seeds; band: min--max). Left: training win
+  rate. Middle: policy entropy. Right: entropy coefficient $C_H$ (log scale).
+  Even at $C_H = 0.001$ the entropy stays near 2.5 nats, so the policy does not
+  collapse. DPPO's $C_H$ moves only from 0.01 to about 0.008.}
+  \label{fig:nb-training}
+\end{figure}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\textwidth]{report_figures/fig20_nobelief_dppo_eval.pdf}
+  \caption{Win rate on 500 unseen 4-player boards (1{,}000 games per seed;
+  bars: mean of 3 seeds; dots: individual seeds; error bars: 95\% interval
+  over the 3{,}000 pooled games). Dashed and dotted lines: the greedy Bayesian
+  and random players in the agent's seat on the same games.}
+  \label{fig:nb-eval}
+\end{figure}
+
+\begin{table}[t]
+  \centering
+  \small
+  \resizebox{\textwidth}{!}{\input{report_figures/results_dppo_nobelief_table}}
+  \caption{No-belief DPPO comparison: mean $\pm$ standard deviation over 3
+  seeds. Win rates are in percent. ``Train win (mean)'' averages the training
+  win rate over the whole run and measures learning speed. Test columns are
+  on 500 unseen boards.}
+  \label{tab:nb-dppo}
+\end{table}
+
+\paragraph{Results.}
+Removing the prior makes the problem much harder. All runs start near
+25\% training wins, and the policy entropy starts at about 5.2 nats
+(Fig.~\ref{fig:nb-training}). Even so, DPPO still did not beat a well-chosen
+fixed coefficient (Fig.~\ref{fig:nb-eval}, Table~\ref{tab:nb-dppo}). Fixed
+$C_H = 0.001$ learned fastest (71.2\% mean training win rate) and scored best
+on unseen boards: 83.5\% against random opponents and 16.4\% against mixed
+opponents. DPPO reached 76.3\% and 9.5\%, slightly below fixed $C_H = 0.01$
+(80.0\% and 11.4\%). The gap between DPPO and fixed $C_H = 0.01$ is within the
+spread between seeds. Only fixed $C_H = 0.05$ was clearly worse. Its entropy
+barely fell (5.10 nats at the end), and it won 58.7\% against random
+opponents.
+
+\paragraph{Why DPPO did not help.}
+Two observations explain this result.
+(i) \emph{There was no collapse to prevent.} DPPO is meant to raise
+exploration when learning stalls, for example when the policy has committed
+early to a poor deterministic strategy. Here the lowest coefficient still kept
+about 2.5 nats of entropy after 500k steps and kept improving. On this
+horizon, less entropy regularisation was simply better.
+(ii) \emph{The block comparison is too noisy to steer $C_H$.} A block of
+10 iterations is 5{,}120 steps, roughly 130--340 games depending on game
+length. The block win rate therefore has a standard error of about 3
+percentage points. Averaged over the run, the true win rate gained only about
+0.5 points per block. Whether a block counts as ``improved'' is thus close to
+a coin flip. Because $C^- C^+ = 0.95 \times 1.05 \approx 1$, $C_H$ then
+performs a near-symmetric random walk around its starting value
+(0.01 $\rightarrow$ 0.0076 on average). DPPO consequently behaved like a
+fixed coefficient slightly below 0.01, and its results match that.
+
+\paragraph{Takeaway.}
+The experiment explains our earlier null result but does not reverse it. With
+the Bayesian prior removed, the agent faces a genuinely harder learning
+problem, yet the policy still does not collapse. With the current block size,
+the win-rate signal cannot tell real improvement from chance. For DPPO to add
+value in Cryptid, it would need a setting where premature convergence actually
+occurs, such as self-play or a higher learning rate. It would also need a
+less noisy performance signal, such as longer blocks or a minimum-improvement
+margin before $C_H$ is changed. Both changes were chosen after seeing these
+results, so we leave them to future work.

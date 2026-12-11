@@ -1,0 +1,5 @@
+model:    C:\cryptid_data\runs\Cryptid-4p-aware__ppo__1__1796501933\agent.pt
+setups:    C:\cryptid_data\setups_4p_large (200010 files)
+games:     1000 vs 3 argmax opponents, random seat each game
+
+ppo      win  57.2% +/- 3.1%   loss  42.8%   draw  0.0%   agent moves   1.1   total turns   2.6   (27s)

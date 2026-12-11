@@ -1,0 +1,389 @@
+% =====================================================================
+%  Progress poster: PPO + Bayesian beliefs for Cryptid
+%
+%  Page: US Letter landscape (11 x 8.5 in). Print at 200% -> 22 x 17 in,
+%  i.e. 2 x 2 landscape letter sheets. poster_tiles.tex does the scaling
+%  and splitting for you (one quarter of this page per sheet).
+%
+%  The layout is "tile aware": each quarter of the page is exactly one
+%  printed sheet, and the gutters between panels sit on the cut lines
+%  (x = 5.5 in, y = 4.25 in), so printer margins never clip content.
+%  To see the cut lines while editing:
+%      pdflatex "\def\previewseams{}\input{poster.tex}"
+%
+%  Compile:  pdflatex poster.tex   (twice; run from the poster/ folder)
+%  Figures:  fig_board_belief.pdf  <- python poster/make_board_figure.py 2
+%            3-player bar chart    <- Training/logs/eval_3p_bias_vs_*.log
+%            4-player table        <- Training/logs/eval_4p_mixed_vs_*.log
+%            entropy / DPPO text   <- report_figures/results_dppo.csv
+% =====================================================================
+\documentclass{article}
+\usepackage[paperwidth=11in,paperheight=8.5in,margin=0in]{geometry}
+\usepackage{lmodern}
+\usepackage[T1]{fontenc}
+\usepackage[scaled=0.95]{helvet}
+\renewcommand{\familydefault}{\sfdefault}
+\usepackage{amsmath}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{positioning,arrows.meta,calc}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.17}
+\pgfkeys{/pgf/number format/assume math mode=true}
+\usepackage[most]{tcolorbox}
+\usepackage{enumitem}
+\usepackage[absolute,overlay]{textpos}
+\setlength{\TPHorizModule}{1in}
+\setlength{\TPVertModule}{1in}
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+
+% ---- colours (match report_figures/make_report_figures.py) ---------------
+\definecolor{ink}{HTML}{191919}
+\definecolor{ink2}{HTML}{555555}
+\definecolor{navy}{HTML}{14284B}
+\definecolor{cblue}{HTML}{257DE0}     % plain PPO
+\definecolor{corange}{HTML}{F47230}   % PPO + belief bias
+\definecolor{gdark}{HTML}{6E6E6E}     % greedy Bayesian baseline
+\definecolor{gridc}{HTML}{E6E6E6}
+\definecolor{panelbg}{HTML}{F6F8FB}
+
+\newif\ifshowseams
+\showseamsfalse
+\ifdefined\previewseams\showseamstrue\fi
+
+% ---- type sizes (base page; everything doubles when printed) -------------
+\newcommand{\bodysize}{\fontsize{6.9}{8.2}\selectfont}
+\newcommand{\smallsize}{\fontsize{5.9}{7}\selectfont}
+\setlist{nosep,leftmargin=0.85em,label={\color{cblue}\textbullet},topsep=1pt}
+\newcommand{\hd}[1]{{\color{navy}\bfseries #1}}
+
+% ---- a panel: \begin{panel}{x}{y}{width}{height}{title}  (inches, from top-left)
+\newtcolorbox{posterbox}[3]{enhanced,
+  width=#1, height=#2, colback=panelbg, colframe=navy, boxrule=0.6pt, arc=2pt,
+  left=5pt, right=5pt, top=3pt, bottom=3pt,
+  title={#3}, fonttitle=\bfseries\fontsize{9.5}{11}\selectfont,
+  coltitle=white, colbacktitle=navy, toptitle=1.5pt, bottomtitle=1.5pt,
+  before upper={\bodysize\color{ink}}}
+\newenvironment{panel}[5]
+  {\begin{textblock*}{#3in}(#1in,#2in)\begin{posterbox}{#3in}{#4in}{#5}}
+  {\end{posterbox}\end{textblock*}}
+
+\begin{document}
+\null
+
+% =====================================================================
+%  TOP-LEFT SHEET
+% =====================================================================
+\begin{textblock*}{5in}(0.3in,0.3in)
+\begin{tcolorbox}[enhanced, width=5in, height=0.98in, colback=navy, colframe=navy,
+                  arc=2pt, left=7pt, right=7pt, top=5pt, bottom=4pt, valign=center]
+\color{white}\raggedright
+{\bfseries\fontsize{15.5}{17.5}\selectfont Learning to Deduce: PPO with Exact Bayesian
+Beliefs in the Hidden-Clue Board Game \emph{Cryptid}\par}
+\vspace{4pt}
+{\fontsize{8}{9.5}\selectfont Joseph Fedoronko \enspace$\cdot$\enspace Northeastern University
+ \enspace$\cdot$\enspace Reinforcement Learning, Final Project\par}
+\vspace{1pt}
+{\fontsize{6.8}{8}\selectfont\color{white!72!navy} Progress poster: work in progress, not final results\par}
+\end{tcolorbox}
+\end{textblock*}
+
+\begin{panel}{0.3}{1.40}{5.0}{2.65}{1\enspace The problem: a deduction game with hidden clues}
+\begin{minipage}[t]{1.95in}
+\raggedright
+\textbf{Cryptid} is a 3--5 player deduction board game. Each player holds one
+\emph{private clue}, e.g.\ ``within 2 hexes of a standing stone''. Exactly one of
+the 108 hexes satisfies \emph{all} the clues: that's where the cryptid is.
+\par\vspace{3pt}
+On a turn a player either:
+\begin{itemize}
+\item \textbf{asks} an opponent about a hex. They must answer truthfully with a
+\emph{disc} (``could be here'') or a \emph{cube} (``not here''), or
+\item \textbf{searches} a hex. Opponents answer in turn and the first cube ends
+the search. If every answer is a disc, the searcher \textbf{wins}.
+\end{itemize}
+\vspace{3pt}
+Every answer reveals information about your clue \emph{to everyone}, so a good
+player trades information against tempo.
+\par\vspace{3pt}
+\hd{Goal:} an RL agent that wins on \emph{unseen} boards against strong
+scripted players.
+\end{minipage}\hfill
+\begin{minipage}[t]{2.74in}
+\vspace{0pt}
+\includegraphics[width=\linewidth]{fig_board_belief.pdf}\par
+\vspace{2pt}
+{\smallsize\color{ink2}\raggedright A held-out 3-player setup after four questions.
+\textbf{Left:} terrain, structures, animal territories (dashed) and answer tokens
+(circle = disc, square = cube). \textbf{Right:} the agent's exact posterior over the
+cryptid's hex, given its own clue and every token. Only 6 clue assignments for the
+opponents are still consistent.\par}
+\end{minipage}
+\end{panel}
+
+% =====================================================================
+%  TOP-RIGHT SHEET
+% =====================================================================
+\begin{textblock*}{5in}(5.7in,0.3in)
+\begin{tcolorbox}[enhanced, width=5in, height=0.98in, colback=white, colframe=corange,
+                  boxrule=1.2pt, arc=2pt, left=6pt, right=6pt, top=3pt, bottom=3pt, valign=center]
+\begin{minipage}[c]{1.55in}\raggedright
+{\color{corange}\bfseries\fontsize{21}{22}\selectfont 5\%\,$\rightarrow$\,72\%}\par
+\vspace{2pt}{\smallsize win rate vs.\ 2 greedy Bayesian players\\(3 players, unseen boards)\par}
+\end{minipage}\hfill
+\begin{minipage}[c]{1.22in}\raggedright
+{\color{corange}\bfseries\fontsize{21}{22}\selectfont 69\%}\par
+\vspace{2pt}{\smallsize vs.\ 3 greedy players at 4 players (chance 25\%)\par}
+\end{minipage}\hfill
+\begin{minipage}[c]{1.85in}\raggedright
+\bodysize\color{ink}\textbf{Key change so far:} add the agent's Bayesian
+belief \emph{directly to its search logits}. PPO now beats the hand-written
+greedy Bayesian player it used to lose to.
+\end{minipage}
+\end{tcolorbox}
+\end{textblock*}
+
+\begin{panel}{5.7}{1.40}{5.0}{2.65}{2\enspace Method}
+\begin{minipage}[t]{2.18in}
+\raggedright
+\textbf{Environment.} A custom rules engine wrapped as a Gymnasium env: one
+learner, with the opponents' turns played inside \texttt{step()}. Random seat
+each game. Reward $+1$ for a win, $-1$ for a loss, else $0$.
+\par\vspace{2.5pt}
+\textbf{Boards.} 5,000 generated training setups and 500 held-out test setups.
+Each has a unique solution and no redundant clue.
+\par\vspace{2.5pt}
+\textbf{Belief.} The hidden state is the opponents' clues. We enumerate every clue
+assignment consistent with the tokens and with a unique solution, which gives the
+\emph{exact} posterior $b(h)$ over the cryptid's hex.
+\par\vspace{2.5pt}
+\textbf{Opponents.}
+\begin{itemize}
+\item \emph{Random:} uniform over legal moves.
+\item \emph{Greedy Bayesian:} searches if $\max_h b(h)\ge 0.9$, otherwise asks the
+question with the lowest expected entropy.
+\item \emph{Argmax:} always searches $\arg\max_h b(h)$.
+\end{itemize}
+Training mix: each seat is greedy with prob.\ 0.5, else random.
+\end{minipage}\hfill
+\begin{minipage}[t]{2.50in}
+\raggedright
+\textbf{Agent.} PPO (CleanRL); separate actor and critic MLPs
+(2$\times$256, tanh); illegal actions masked.
+\par\vspace{1pt}
+{\centering
+\begin{tikzpicture}[font=\fontsize{5.6}{6.6}\selectfont, >={Stealth[length=3pt]},
+   box/.style={draw=navy, fill=white, rounded corners=1.5pt, align=center,
+               inner sep=2pt, line width=0.5pt}]
+ \node[box, text width=0.74in] (obs) {\textbf{Observation} $s$\\board $13{\times}108$\\
+       tokens $2n{\times}108$\\own clue\\\textcolor{corange}{\textbf{belief} $b$ (108)}};
+ \node[box, text width=0.40in] (actor) at ($(obs.east)+(0.42in,0.17in)$) {Actor};
+ \node[box, text width=0.40in] (critic) at ($(obs.east)+(0.42in,-0.20in)$) {Critic};
+ \node[box, text width=0.66in] (pi) at ($(actor.east)+(0.50in,0)$) {$\pi(a\,|\,s)$: ask\\$(n{-}1){\times}108$, search 108};
+ \node[box, text width=0.66in] (v) at ($(critic.east)+(0.50in,0)$) {$V(s)$};
+ \draw[->] (obs.east |- actor) -- (actor);
+ \draw[->] (obs.east |- critic) -- (critic);
+ \draw[->] (actor) -- (pi);
+ \draw[->] (critic) -- (v);
+ \draw[->, corange, line width=0.7pt] (obs.north) to[out=35,in=145]
+   node[pos=0.5, above, font=\fontsize{5.8}{6.8}\selectfont\bfseries] {$+\,\alpha\, b(h)$ on search logits} (pi.north);
+\end{tikzpicture}\par}
+\vspace{1pt}
+\textbf{Belief bias} (the key change):
+\[\abovedisplayskip=2pt\belowdisplayskip=2pt
+ \ell_{\text{search}}(h) = f_\theta(s)_h + \alpha\, b(h),
+\]
+where $\alpha$ is learned (init 5; ends at 6.6--9.8). The network no longer has to
+work out from 2,292 raw inputs \emph{which} hex the belief favors; it only learns
+\emph{when} to search and what to ask.
+\par\vspace{3pt}
+{\smallsize\color{ink2}$\gamma{=}0.99$, $\lambda_{\text{GAE}}{=}0.95$, clip 0.2,
+lr $2.5{\times}10^{-4}$, entropy 0.01, 4 envs $\times$ 128 steps, 0.5--1M steps.\par}
+\end{minipage}
+\end{panel}
+
+% =====================================================================
+%  BOTTOM-LEFT SHEET
+% =====================================================================
+\begin{panel}{0.3}{4.45}{5.0}{3.75}{3\enspace Results so far: 3 players, 500 unseen boards}
+\begin{minipage}[t]{1.82in}
+\raggedright
+\textbf{(a) Many boards are needed to generalize.} Trained on 2 setups, PPO
+memorizes the answers and is at chance on new boards.
+\par\vspace{3pt}
+{\centering\smallsize
+\begin{tabular}{@{}lcc@{}}
+\toprule
+Training setups & seen & unseen\\
+\midrule
+2     & 100\% & 35\%\\
+5,000 & 85\%  & 84\%\\
+\bottomrule
+\end{tabular}\par}
+\vspace{1pt}
+{\smallsize\color{ink2}vs.\ 2 random opponents; chance = 33\%.\par}
+\vspace{5pt}
+\textbf{(b) Plain PPO hits a wall.} It beats random players (87\%), but against
+greedy ones it wins only 5\%, far below the greedy player in the same seat (49\%).
+Neither extra training against mixed opponents nor harder \emph{negated} clues
+(48 clue types) closed the gap.
+\par\vspace{5pt}
+\textbf{(c) Belief bias fixes it.} With the same PPO settings and
+\emph{half} the steps (500k), the agent beats the greedy Bayesian player against
+every opponent type, including the argmax searcher.
+\par\vspace{5pt}
+{\smallsize\color{ink2}\textbf{Hypothesis (to test):} it wins by searching sooner
+(1.1 vs.\ 1.3 moves per game against greedy opponents). Greedy's 0.9 search
+threshold may be too cautious when every question also informs the
+opponents.\par}
+\end{minipage}\hfill
+\begin{minipage}[t]{3.0in}
+\vspace{0pt}
+\begin{tikzpicture}
+\begin{axis}[
+  width=3.2in, height=2.85in,
+  ybar=0.8pt, bar width=0.165in,
+  ymin=0, ymax=110, ytick={0,25,50,75,100},
+  yticklabel={\pgfmathprintnumber{\tick}\%},
+  ylabel={Win rate (1,000 games per bar)},
+  ylabel style={font=\fontsize{6.2}{7}\selectfont, color=ink2},
+  symbolic x coords={random,mixed,greedy,argmax},
+  xtick=data,
+  xticklabels={2 random, mixed, 2 greedy, 2 argmax},
+  xticklabel style={font=\fontsize{6.6}{7.5}\selectfont, color=ink},
+  yticklabel style={font=\fontsize{6}{7}\selectfont, color=ink2},
+  xlabel={Opponents}, xlabel style={font=\fontsize{6.2}{7}\selectfont, color=ink2},
+  enlarge x limits=0.15,
+  axis x line*=bottom, axis y line*=left,
+  axis line style={ink2, line width=0.4pt},
+  tick style={draw=none},
+  ymajorgrids, grid style={gridc, line width=0.4pt},
+  legend style={at={(0.5,1.02)}, anchor=south, legend columns=3, draw=none, fill=none,
+                font=\fontsize{6.2}{7}\selectfont, /tikz/every even column/.append style={column sep=5pt}},
+  legend image code/.code={\fill[#1] (0cm,-0.07cm) rectangle (0.24cm,0.11cm);},
+  nodes near coords={\pgfmathprintnumber[fixed,precision=0]{\pgfplotspointmeta}},
+  nodes near coords style={font=\fontsize{5.4}{6}\selectfont, color=ink, yshift=3pt},
+  error bars/y dir=both, error bars/y explicit,
+  error bars/error bar style={ink2, line width=0.4pt},
+  error bars/error mark options={rotate=90, mark size=1.1pt, ink2},
+  clip=false,
+]
+\draw[gdark, dashed, line width=0.5pt]
+  ({rel axis cs:0,0} |- {axis cs:random,33.3}) -- ({rel axis cs:1,0} |- {axis cs:random,33.3});
+% data: Training/logs/eval_3p_bias_vs_*.log (1000 games each, 95% CI)
+\addplot[fill=cblue, draw=none] table[x=opp, y=win, y error=ci, row sep=\\] {
+  opp win ci \\
+  random 86.7 2.1 \\
+  mixed 30.6 2.9 \\
+  greedy 4.9 1.3 \\
+  argmax 4.0 1.2 \\
+};
+\addplot[fill=corange, draw=none] table[x=opp, y=win, y error=ci, row sep=\\] {
+  opp win ci \\
+  random 99.6 0.4 \\
+  mixed 83.7 2.3 \\
+  greedy 71.8 2.8 \\
+  argmax 66.5 2.9 \\
+};
+\addplot[fill=gdark, draw=none] table[x=opp, y=win, y error=ci, row sep=\\] {
+  opp win ci \\
+  random 99.3 0.5 \\
+  mixed 67.9 2.9 \\
+  greedy 49.0 3.1 \\
+  argmax 40.5 3.0 \\
+};
+\legend{PPO (plain), PPO + belief bias, Greedy Bayesian}
+\end{axis}
+\end{tikzpicture}\par
+\vspace{1pt}
+{\smallsize\color{ink2}\raggedright Each player sits in the agent's seat against the same
+opponents and boards (game $g$ uses seed $g$). Mixed = each opponent is greedy with
+prob.\ 0.5, else random. Error bars: 95\% CIs; dashed line: chance (33\%). Plain PPO: 500k steps vs.\ random,
+then 500k vs.\ mixed. Belief bias: 500k vs.\ mixed.\par}
+\end{minipage}
+\end{panel}
+
+% =====================================================================
+%  BOTTOM-RIGHT SHEET
+% =====================================================================
+\begin{panel}{5.7}{4.45}{5.0}{1.92}{4\enspace Scaling to 4 players; entropy and DPPO}
+\begin{minipage}[t]{2.18in}
+\vspace{0pt}
+{\centering\smallsize
+\begin{tabular}{@{}lccc@{}}
+\toprule
+vs.\ 3 opponents & PPO+bias & Greedy & Random\\
+\midrule
+random  & \textbf{98\%} & 98\% & 20\%\\
+mixed   & \textbf{74\%} & 42\% & 3\%\\
+greedy  & \textbf{69\%} & 24\% & 0\%\\
+argmax  & \textbf{30\%} & 9\%  & 0\%\\
+\bottomrule
+\end{tabular}\par}
+\vspace{2pt}
+{\smallsize\color{ink2}\raggedright 500 unseen 4-player boards, $\pm$4 pts (95\% CI);
+1M steps vs.\ mixed. Greedy and Random columns: that baseline in the agent's
+seat. Chance = 25\%.\par}
+\end{minipage}\hfill
+\begin{minipage}[t]{2.58in}
+\raggedright
+The belief-bias agent carries over to 4 players (432 actions). Argmax opponents,
+who search right away, remain the hardest.
+\par\vspace{3pt}
+\textbf{Entropy coefficient $C_H$} (1M steps, no LR annealing): we compared fixed
+$C_H{=}$0.001 / 0.01 / 0.05 with \emph{Dynamic PPO}, which lowers $C_H$ when the
+win rate improves and raises it otherwise. On unseen boards vs.\ mixed they win
+\textbf{70 / 71 / 69 / 68\%}, all within the CI, so DPPO gives no gain.
+On \emph{training} boards the same agents reach \textbf{94\%}: a 24-point
+\textbf{generalization gap}.
+\end{minipage}
+\par\vspace{5pt}
+\begin{tcolorbox}[enhanced, colback=white, colframe=corange, boxrule=0.6pt, arc=1.5pt,
+                  left=4pt, right=4pt, top=2pt, bottom=2pt]
+\textbf{Open problems:} (1) the 24-point gap between training and unseen boards;
+(2) argmax opponents, who win by searching immediately; (3) only one training seed
+per configuration so far.
+\end{tcolorbox}
+\end{panel}
+
+\begin{panel}{5.7}{6.52}{5.0}{1.68}{5\enspace Next steps to improve the model}
+\begin{minipage}[t]{2.30in}
+\raggedright
+\begin{itemize}[itemsep=2pt]
+\item \textbf{Close the train/test gap:} generate setups on the fly (an unlimited
+supply of boards), plus weight decay and dropout.
+\item \textbf{Stronger opponents:} self-play against a pool of past checkpoints,
+and argmax players in the training mix.
+\item \textbf{Smarter questions:} bias the question logits by expected
+information gain, as the belief bias does for searches.
+\end{itemize}
+\end{minipage}\hfill
+\begin{minipage}[t]{2.30in}
+\raggedright
+\begin{itemize}[itemsep=2pt]
+\item \textbf{Spatial architecture:} a hex-grid CNN or graph network instead of a
+flat MLP, so features are shared across hexes.
+\item \textbf{Better critic:} add the belief's entropy and the turn number as inputs
+to raise explained variance.
+\item \textbf{Broader evaluation:} multiple seeds; negated clues and 5 players with
+the new head; games against humans.
+\end{itemize}
+\end{minipage}
+\par\vspace{6pt}
+{\color{navy}\rule{\linewidth}{0.4pt}}\par\vspace{3pt}
+\hd{Priority for the final report:} on-the-fly board generation and self-play
+against past checkpoints, both evaluated over several seeds on the held-out
+boards.
+\end{panel}
+
+% ---- optional cut-line guides ---------------------------------------------
+\ifshowseams
+\begin{tikzpicture}[remember picture, overlay]
+  \draw[red, dashed, line width=0.3pt] ($(current page.north west)+(5.5in,0)$) -- ++(0,-8.5in);
+  \draw[red, dashed, line width=0.3pt] ($(current page.north west)+(0,-4.25in)$) -- ++(11in,0);
+\end{tikzpicture}
+\fi
+\end{document}

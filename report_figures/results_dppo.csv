@@ -1,0 +1,21 @@
+model,c_h,opponents,setups,policy,win,ci,agent_moves,total_turns,games
+Fixed C_H,0.001,mixed,"test (500, unseen)",argmax,0.702,0.040,2.1,6.6,500
+Fixed C_H,0.01,mixed,"test (500, unseen)",argmax,0.706,0.040,2.1,6.6,500
+Fixed C_H,0.05,mixed,"test (500, unseen)",argmax,0.688,0.041,2.3,7.3,500
+DPPO,0.01->0.0022,mixed,"test (500, unseen)",argmax,0.678,0.041,2.1,6.8,500
+Fixed C_H,0.001,mixed,"test (500, unseen)",sampled,0.656,0.042,2.2,7.0,500
+Fixed C_H,0.01,mixed,"test (500, unseen)",sampled,0.658,0.042,2.2,7.1,500
+Fixed C_H,0.05,mixed,"test (500, unseen)",sampled,0.500,0.044,2.7,9.3,500
+DPPO,0.01->0.0022,mixed,"test (500, unseen)",sampled,0.630,0.042,2.2,7.2,500
+Fixed C_H,0.001,greedy,"test (500, unseen)",argmax,0.648,0.042,1.8,5.5,500
+Fixed C_H,0.01,greedy,"test (500, unseen)",argmax,0.638,0.042,1.8,5.5,500
+Fixed C_H,0.05,greedy,"test (500, unseen)",argmax,0.636,0.042,2.0,6.2,500
+DPPO,0.01->0.0022,greedy,"test (500, unseen)",argmax,0.628,0.042,1.8,5.7,500
+Fixed C_H,0.001,argmax,"test (500, unseen)",argmax,0.298,0.040,1.2,3.1,500
+Fixed C_H,0.01,argmax,"test (500, unseen)",argmax,0.308,0.040,1.2,3.1,500
+Fixed C_H,0.05,argmax,"test (500, unseen)",argmax,0.272,0.039,1.2,3.3,500
+DPPO,0.01->0.0022,argmax,"test (500, unseen)",argmax,0.244,0.038,1.2,3.2,500
+Fixed C_H,0.001,mixed,training (5000),argmax,0.942,0.020,1.4,3.1,500
+Fixed C_H,0.01,mixed,training (5000),argmax,0.936,0.021,1.4,3.4,500
+Fixed C_H,0.05,mixed,training (5000),argmax,0.832,0.033,2.1,6.2,500
+DPPO,0.01->0.0022,mixed,training (5000),argmax,0.938,0.021,1.4,3.1,500

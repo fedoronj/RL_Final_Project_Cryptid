@@ -1,0 +1,32 @@
+% =====================================================================
+%  poster_tiles.tex: poster.pdf at 200%, split onto 4 landscape letter
+%  sheets (22 x 17 in when assembled). Compile poster.tex first, then
+%  this file.  Print at "Actual size" / 100% (NOT "Fit to page").
+%
+%  Page order:  1 = top-left    2 = top-right
+%               3 = bottom-left 4 = bottom-right
+%
+%  Each sheet holds exactly one quarter of the poster. The panel gutters
+%  sit on the sheet edges, so the ~0.25 in that most printers can't
+%  print falls on empty space. Butt the sheets together and tape them
+%  on the back.
+% =====================================================================
+\documentclass{article}
+\usepackage[paperwidth=11in,paperheight=8.5in,margin=0in]{geometry}
+\usepackage{graphicx}
+\usepackage{tikz}
+\pagestyle{empty}
+
+% one quarter of poster.pdf (792 x 612 bp), scaled x2 to fill the sheet
+\newcommand{\tile}[4]{%
+  \begin{tikzpicture}[remember picture, overlay]
+    \node[inner sep=0pt] at (current page.center)
+      {\includegraphics[viewport=#1 #2 #3 #4, clip, width=11in]{poster.pdf}};
+  \end{tikzpicture}\null\newpage}
+
+\begin{document}
+\tile{0}{306}{396}{612}    % top-left
+\tile{396}{306}{792}{612}  % top-right
+\tile{0}{0}{396}{306}      % bottom-left
+\tile{396}{0}{792}{306}    % bottom-right
+\end{document}

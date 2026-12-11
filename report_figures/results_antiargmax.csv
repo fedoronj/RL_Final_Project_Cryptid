@@ -1,0 +1,25 @@
+experiment,model,player,setups,opponents,win,ci,moves,turns,games
+antiargmax,-,Random,"test (500, unseen)",argmax,0.0,0.0,1.233,3.839,1000
+antiargmax,-,Argmax,"test (500, unseen)",argmax,0.331,0.02916642011629127,1.128,2.977,1000
+antiargmax,-,Greedy,"test (500, unseen)",argmax,0.087,0.017468317881238597,1.209,3.582,1000
+antiargmax,PPO (5k boards),PPO,"test (500, unseen)",argmax,0.28,0.027829239299700593,1.133,3.032,1000
+antiargmax,"PPO (200k boards, argmax)",PPO,"test (500, unseen)",argmax,0.322,0.02896001977899877,1.135,3.001,1000
+antiargmax,-,Random,"test (500, unseen)",greedy,0.005,0.0043717227725463105,2.311,8.682,1000
+antiargmax,-,Argmax,"test (500, unseen)",greedy,0.708,0.0281815013368699,1.696,4.976,1000
+antiargmax,-,Greedy,"test (500, unseen)",greedy,0.229,0.026043599106114347,2.159,7.734,1000
+antiargmax,PPO (5k boards),PPO,"test (500, unseen)",greedy,0.635,0.02983935052912513,1.79,5.527,1000
+antiargmax,"PPO (200k boards, argmax)",PPO,"test (500, unseen)",greedy,0.693,0.02858853339365278,1.773,5.304,1000
+antiargmax,-,Random,"test (500, unseen)",mixed,0.028,0.010225115432111269,7.421,29.178,1000
+antiargmax,-,Argmax,"test (500, unseen)",mixed,0.792,0.025156506466518753,1.921,5.682,1000
+antiargmax,-,Greedy,"test (500, unseen)",mixed,0.412,0.030506567319185555,2.646,9.362,1000
+antiargmax,PPO (5k boards),PPO,"test (500, unseen)",mixed,0.7,0.0284030984225313,2.077,6.528,1000
+antiargmax,"PPO (200k boards, argmax)",PPO,"test (500, unseen)",mixed,0.75,0.02683840531775314,1.972,5.978,1000
+antiargmax,-,Random,"test (500, unseen)",random,0.204,0.024976276231656314,44.687,177.951,1000
+antiargmax,-,Argmax,"test (500, unseen)",random,0.989,0.006464732508000624,2.352,6.956,1000
+antiargmax,-,Greedy,"test (500, unseen)",random,0.978,0.009091527132445905,3.725,12.472,1000
+antiargmax,PPO (5k boards),PPO,"test (500, unseen)",random,0.989,0.006464732508000624,2.695,8.332,1000
+antiargmax,"PPO (200k boards, argmax)",PPO,"test (500, unseen)",random,0.987,0.007020795510481704,2.447,7.345,1000
+antiargmax,PPO (5k boards),PPO,training boards,argmax,0.73,0.027516892266387934,1.066,1.971,1000
+antiargmax,"PPO (200k boards, argmax)",PPO,training boards,argmax,0.337,0.029297312668570816,1.14,2.982,1000
+antiargmax,PPO (5k boards),PPO,training boards,mixed,0.915,0.017285266558546324,1.421,3.407,1000
+antiargmax,"PPO (200k boards, argmax)",PPO,training boards,mixed,0.766,0.02624087937550874,1.962,5.888,1000

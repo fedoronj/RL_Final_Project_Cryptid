@@ -1,0 +1,25 @@
+\begin{table}[t]
+\centering
+\small
+\begin{tabular}{llllrr}
+\toprule
+Model & Player & Setups & Opponents & Win rate & Moves \\
+\midrule
+- & Random & test (500, unseen) & random & 34.2\% $\pm$ 2.9 & 45.4 \\
+PPO (random opp.) & PPO & test (500, unseen) & random & 84.6\% $\pm$ 2.2 & 15.4 \\
+PPO (+ mixed opp.) & PPO & test (500, unseen) & random & 86.7\% $\pm$ 2.1 & 13.6 \\
+- & Greedy & test (500, unseen) & random & 99.3\% $\pm$ 0.5 & 2.0 \\
+- & Random & test (500, unseen) & mixed & 11.6\% $\pm$ 2.0 & 15.2 \\
+PPO (random opp.) & PPO & test (500, unseen) & mixed & 28.8\% $\pm$ 2.8 & 5.7 \\
+PPO (+ mixed opp.) & PPO & test (500, unseen) & mixed & 30.6\% $\pm$ 2.9 & 5.4 \\
+- & Greedy & test (500, unseen) & mixed & 67.9\% $\pm$ 2.9 & 1.6 \\
+- & Random & test (500, unseen) & greedy & 0.4\% $\pm$ 0.4 & 1.4 \\
+PPO (random opp.) & PPO & test (500, unseen) & greedy & 4.0\% $\pm$ 1.2 & 1.3 \\
+PPO (+ mixed opp.) & PPO & test (500, unseen) & greedy & 4.9\% $\pm$ 1.3 & 1.3 \\
+- & Greedy & test (500, unseen) & greedy & 49.1\% $\pm$ 3.1 & 1.3 \\
+PPO (+ mixed opp.) & PPO & training boards & greedy & 7.2\% $\pm$ 1.6 & 1.2 \\
+\bottomrule
+\end{tabular}
+\caption{Win rates over 1000 games each (95\% confidence intervals). Moves = agent moves per game.}
+\label{tab:results_mixed}
+\end{table}

@@ -1,0 +1,5 @@
+model:    C:\cryptid_data\runs\Cryptid-4p-ent-dppo__ppo__1__1796258981\agent.pt
+setups:    C:\cryptid_data\setups_test_4p (500 files)
+games:     500 vs 3 argmax opponents, random seat each game
+
+ppo      win  24.4% +/- 3.8%   loss  75.6%   draw  0.0%   agent moves   1.2   total turns   3.2   (4s)

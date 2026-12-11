@@ -1,0 +1,24 @@
+\begin{table}[t]
+\centering
+\small
+\begin{tabular}{llllrr}
+\toprule
+Model & Player & Setups & Opponents & Win rate & Moves \\
+\midrule
+- & Random & negated test (500, unseen) & random & 34.6\% $\pm$ 2.9 & 45.4 \\
+PPO (500k) & PPO & negated test (500, unseen) & random & 82.5\% $\pm$ 2.4 & 18.3 \\
+PPO (1.25M) & PPO & negated test (500, unseen) & random & 84.3\% $\pm$ 2.3 & 18.3 \\
+- & Greedy & negated test (500, unseen) & random & 99.0\% $\pm$ 0.6 & 2.8 \\
+- & Random & negated test (500, unseen) & mixed & 7.9\% $\pm$ 1.7 & 13.7 \\
+PPO (500k) & PPO & negated test (500, unseen) & mixed & 25.1\% $\pm$ 2.7 & 5.9 \\
+PPO (1.25M) & PPO & negated test (500, unseen) & mixed & 25.3\% $\pm$ 2.7 & 6.1 \\
+- & Greedy & negated test (500, unseen) & mixed & 57.1\% $\pm$ 3.1 & 2.0 \\
+- & Random & negated test (500, unseen) & greedy & 0.7\% $\pm$ 0.5 & 1.8 \\
+PPO (500k) & PPO & negated test (500, unseen) & greedy & 5.0\% $\pm$ 1.4 & 1.6 \\
+PPO (1.25M) & PPO & negated test (500, unseen) & greedy & 4.2\% $\pm$ 1.2 & 1.6 \\
+- & Greedy & negated test (500, unseen) & greedy & 35.5\% $\pm$ 3.0 & 1.7 \\
+\bottomrule
+\end{tabular}
+\caption{Win rates over 1000 games each (95\% confidence intervals). Moves = agent moves per game.}
+\label{tab:results_negated}
+\end{table}

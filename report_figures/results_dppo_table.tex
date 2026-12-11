@@ -1,0 +1,24 @@
+\begin{table}[t]
+\centering
+\small
+\begin{tabular}{lcccc}
+\toprule
+ & \multicolumn{3}{c}{Fixed $C_H$} & DPPO \
+\cmidrule(lr){2-4}
+Evaluation (4 players) & 0.001 & 0.01 & 0.05 & $0.01 \rightarrow 0.0022$ \
+\midrule
+vs mixed, test boards & 70.2\% $\pm$ 4.0 & \textbf{70.6\%} $\pm$ 4.0 & 68.8\% $\pm$ 4.1 & 67.8\% $\pm$ 4.1 \
+vs mixed, test boards, sampled & 65.6\% $\pm$ 4.2 & \textbf{65.8\%} $\pm$ 4.2 & 50.0\% $\pm$ 4.4 & 63.0\% $\pm$ 4.2 \
+vs greedy, test boards & \textbf{64.8\%} $\pm$ 4.2 & 63.8\% $\pm$ 4.2 & 63.6\% $\pm$ 4.2 & 62.8\% $\pm$ 4.2 \
+vs argmax, test boards & 29.8\% $\pm$ 4.0 & \textbf{30.8\%} $\pm$ 4.0 & 27.2\% $\pm$ 3.9 & 24.4\% $\pm$ 3.8 \
+vs mixed, training boards & \textbf{94.2\%} $\pm$ 2.0 & 93.6\% $\pm$ 2.1 & 83.2\% $\pm$ 3.3 & 93.8\% $\pm$ 2.1 \
+\bottomrule
+\end{tabular}
+\caption{Fixed entropy coefficients vs.\ DPPO's adaptive $C_H$ (4 players, 1.024M steps, seed 1, no LR annealing).
+Win rates over 500 games against 3 opponents, random seat, with 95\% confidence intervals.
+The PPO agent takes its most likely action unless marked \emph{sampled}.
+Test boards are the 500 held-out setups; training boards are drawn from the 5000 training setups.
+Under DPPO, $C_H$ started at 0.01 and decayed to 0.0022 as the training win rate rose from 31\% to 90\%.
+An agent as strong as its opponents would win 25\% of 4-player games.}
+\label{tab:results_dppo}
+\end{table}

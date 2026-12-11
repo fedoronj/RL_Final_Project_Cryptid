@@ -1,0 +1,36 @@
+\begin{table}[t]
+\centering
+\small
+\begin{tabular}{llllrr}
+\toprule
+Model & Player & Setups & Opponents & Win rate & Moves \\
+\midrule
+- & Random & test (500, unseen) & argmax & 0.0\% $\pm$ 0.0 & 1.2 \\
+- & Argmax & test (500, unseen) & argmax & 33.1\% $\pm$ 2.9 & 1.1 \\
+- & Greedy & test (500, unseen) & argmax & 8.7\% $\pm$ 1.7 & 1.2 \\
+PPO (5k boards) & PPO & test (500, unseen) & argmax & 28.0\% $\pm$ 2.8 & 1.1 \\
+PPO (200k boards, argmax) & PPO & test (500, unseen) & argmax & 32.2\% $\pm$ 2.9 & 1.1 \\
+- & Random & test (500, unseen) & greedy & 0.5\% $\pm$ 0.4 & 2.3 \\
+- & Argmax & test (500, unseen) & greedy & 70.8\% $\pm$ 2.8 & 1.7 \\
+- & Greedy & test (500, unseen) & greedy & 22.9\% $\pm$ 2.6 & 2.2 \\
+PPO (5k boards) & PPO & test (500, unseen) & greedy & 63.5\% $\pm$ 3.0 & 1.8 \\
+PPO (200k boards, argmax) & PPO & test (500, unseen) & greedy & 69.3\% $\pm$ 2.9 & 1.8 \\
+- & Random & test (500, unseen) & mixed & 2.8\% $\pm$ 1.0 & 7.4 \\
+- & Argmax & test (500, unseen) & mixed & 79.2\% $\pm$ 2.5 & 1.9 \\
+- & Greedy & test (500, unseen) & mixed & 41.2\% $\pm$ 3.1 & 2.6 \\
+PPO (5k boards) & PPO & test (500, unseen) & mixed & 70.0\% $\pm$ 2.8 & 2.1 \\
+PPO (200k boards, argmax) & PPO & test (500, unseen) & mixed & 75.0\% $\pm$ 2.7 & 2.0 \\
+- & Random & test (500, unseen) & random & 20.4\% $\pm$ 2.5 & 44.7 \\
+- & Argmax & test (500, unseen) & random & 98.9\% $\pm$ 0.6 & 2.4 \\
+- & Greedy & test (500, unseen) & random & 97.8\% $\pm$ 0.9 & 3.7 \\
+PPO (5k boards) & PPO & test (500, unseen) & random & 98.9\% $\pm$ 0.6 & 2.7 \\
+PPO (200k boards, argmax) & PPO & test (500, unseen) & random & 98.7\% $\pm$ 0.7 & 2.4 \\
+PPO (5k boards) & PPO & training boards & argmax & 73.0\% $\pm$ 2.8 & 1.1 \\
+PPO (200k boards, argmax) & PPO & training boards & argmax & 33.7\% $\pm$ 2.9 & 1.1 \\
+PPO (5k boards) & PPO & training boards & mixed & 91.5\% $\pm$ 1.7 & 1.4 \\
+PPO (200k boards, argmax) & PPO & training boards & mixed & 76.6\% $\pm$ 2.6 & 2.0 \\
+\bottomrule
+\end{tabular}
+\caption{Win rates over 1000 games each (95\% confidence intervals). Moves = agent moves per game.}
+\label{tab:results_antiargmax}
+\end{table}

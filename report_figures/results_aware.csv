@@ -1,0 +1,19 @@
+experiment,model,player,setups,opponents,win,ci,moves,turns,games,only_ppo_vs_aware_bot,only_aware_bot,mcnemar_z
+aware,-,Argmax,"test (500, unseen)",argmax,0.331,0.02916642011629127,1.128,2.977,1000,,,
+aware,-,Aware argmax,"test (500, unseen)",argmax,0.55,0.030834980136202457,1.123,2.531,1000,,,
+aware,PPO (plain beliefs),PPO,"test (500, unseen)",argmax,0.322,0.02896001977899877,1.135,3.001,1000,,,
+aware,PPO (aware beliefs),PPO,"test (500, unseen)",argmax,0.554,0.030809055396100675,1.125,2.526,1000,87,83,0.31
+aware,-,Argmax,"test (500, unseen)",greedy,0.708,0.0281815013368699,1.696,4.976,1000,,,
+aware,-,Aware argmax,"test (500, unseen)",greedy,0.709,0.028153065026742648,1.696,4.975,1000,,,
+aware,PPO (plain beliefs),PPO,"test (500, unseen)",greedy,0.693,0.02858853339365278,1.773,5.304,1000,,,
+aware,PPO (aware beliefs),PPO,"test (500, unseen)",greedy,0.683,0.02884005300966002,1.723,5.145,1000,79,105,-1.92
+aware,-,Argmax,"test (500, unseen)",mixed,0.792,0.025156506466518753,1.921,5.682,1000,,,
+aware,-,Aware argmax,"test (500, unseen)",mixed,0.792,0.025156506466518753,1.924,5.695,1000,,,
+aware,PPO (plain beliefs),PPO,"test (500, unseen)",mixed,0.75,0.02683840531775314,1.972,5.978,1000,,,
+aware,PPO (aware beliefs),PPO,"test (500, unseen)",mixed,0.746,0.026980024729417875,1.928,5.813,1000,64,110,-3.49
+aware,-,Argmax,"test (500, unseen)",random,0.989,0.006464732508000624,2.352,6.956,1000,,,
+aware,-,Aware argmax,"test (500, unseen)",random,0.989,0.006464732508000624,2.354,6.964,1000,,,
+aware,PPO (plain beliefs),PPO,"test (500, unseen)",random,0.987,0.007020795510481704,2.447,7.345,1000,,,
+aware,PPO (aware beliefs),PPO,"test (500, unseen)",random,0.988,0.006748778378343746,2.382,7.081,1000,5,6,-0.3
+aware,PPO (aware beliefs),PPO,training boards,argmax,0.572,0.030667330265283937,1.128,2.586,1000,,,
+aware,PPO (aware beliefs),PPO,training boards,mixed,0.758,0.026545955202252565,1.938,5.821,1000,,,
